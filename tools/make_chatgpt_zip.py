@@ -10,6 +10,7 @@ i, t = o["interface"], o["review"]["test_cases"]
 bad = [m for ok, m in [
     (len(i["displayName"]) <= 30, "displayName over 30"), (len(i["shortDescription"]) <= 30, "shortDescription over 30"), (len(i["longDescription"]) <= 4000, "longDescription over 4000"),
     (len(i["defaultPrompt"]) <= 3 and all(len(x) <= 128 for x in i["defaultPrompt"]), "defaultPrompt"), (len(t["positive"]) == 5 and len(t["negative"]) == 3, "needs 5 positive and 3 negative tests"),
+    ((R / "claude/skills/find-open-source/SKILL.md").read_bytes() == (R / "skills/find-open-source/SKILL.md").read_bytes(), "claude/ has a different copy of the skill"),
     (all(i[k].startswith("https://") for k in ("websiteURL", "supportURL", "privacyPolicyURL", "termsOfServiceURL")), "web addresses")] if not ok]
 if bad:
     sys.exit("fix first: " + ", ".join(bad))

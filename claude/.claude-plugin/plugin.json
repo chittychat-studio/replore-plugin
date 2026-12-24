@@ -18,7 +18,7 @@
     "starter-templates",
     "vibe-coding"
   ],
-  "icon": "./assets/logo.png",
+  "icon": "./.claude-plugin/icon.png",
   "documentationUrl": "https://github.com/chittychat-studio/replore-plugin#readme",
   "supportUrl": "https://github.com/chittychat-studio/replore/issues",
   "privacyPolicyUrl": "https://github.com/chittychat-studio/replore/blob/main/PRIVACY.md",
