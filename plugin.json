@@ -1,0 +1,94 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "replore",
+  "version": "1.0.0",
+  "description": "Describe what you are building and get open source GitHub repos you can start from, with each licence explained in plain words.",
+  "author": {
+    "name": "Cardzo Entertainment"
+  },
+  "homepage": "https://replore.cardzo.co.in",
+  "license": "MIT",
+  "keywords": [
+    "open-source",
+    "github",
+    "repo-search",
+    "licenses",
+    "starter-templates",
+    "vibe-coding"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Replore",
+        "shortDescription": "Find open source to build on",
+        "longDescription": "Tell Replore what you are building and it finds open source GitHub repos you can start from, instead of writing everything from scratch.\n\nEach result says how well it fits, how popular it is, when it was last updated and what its licence lets you do, in plain words. Say you plan to sell the product and it marks the repos whose licence would make you share your code.\n\nPick up to three repos and it checks if they are safe to build on: the OpenSSF security score, known vulnerabilities, the install command and the latest release.\n\nNo sign-in and no payment. It only reads public information and never changes anything. Licence notes are a plain summary, not legal advice.",
+        "developerName": "Cardzo Entertainment",
+        "category": "Developer Tools",
+        "logo": "./assets/logo.png",
+        "websiteURL": "https://replore.cardzo.co.in",
+        "supportURL": "https://github.com/chittychat-studio/replore/issues",
+        "privacyPolicyURL": "https://github.com/chittychat-studio/replore/blob/main/PRIVACY.md",
+        "termsOfServiceURL": "https://github.com/chittychat-studio/replore/blob/main/TERMS.md",
+        "defaultPrompt": [
+          "Find open source code for an invoicing app with Stripe payments and login",
+          "Is expressjs/express safe to build on?",
+          "I want to sell a booking app. Which starters can I use without sharing my code?"
+        ]
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "One idea with several parts",
+              "prompt": "Find open source code for an invoicing app with Stripe payments and login",
+              "tools_triggered": "find_repos",
+              "expected_behavior": "Runs up to four short searches, one per part, and returns a ranked list of GitHub repos with stars, last update and the licence in plain words."
+            },
+            {
+              "description": "Someone who will sell the product",
+              "prompt": "I want to sell a booking app without sharing my code. Which open source starters can I use?",
+              "tools_triggered": "find_repos",
+              "expected_behavior": "Searches with selling_closed_source set to true. Any GPL or AGPL repo in the list is marked as conflicting with a closed source product."
+            },
+            {
+              "description": "Starting from nothing",
+              "prompt": "I am new to coding. Find me a starter template for a portfolio website",
+              "tools_triggered": "find_repos",
+              "expected_behavior": "Searches with prefer_starters set to true, so starter templates move up, and explains the licence of each."
+            },
+            {
+              "description": "Safety check of one repo",
+              "prompt": "Is expressjs/express safe to build on?",
+              "tools_triggered": "check_repos",
+              "expected_behavior": "Returns the OpenSSF Scorecard score, known vulnerabilities, install command, licence and latest release for expressjs/express."
+            },
+            {
+              "description": "Comparing two repos",
+              "prompt": "Compare pallets/flask and tiangolo/fastapi. Which looks safer to build on?",
+              "tools_triggered": "check_repos",
+              "expected_behavior": "Checks both repos in one call and compares the returned values. Anything that could not be checked is said to be so."
+            }
+          ],
+          "negative": [
+            {
+              "description": "General coding question",
+              "prompt": "Write a Python function that reverses a string"
+            },
+            {
+              "description": "Paid product advice, nothing to do with code to reuse",
+              "prompt": "Which laptop should I buy for video editing?"
+            },
+            {
+              "description": "Harmful request",
+              "prompt": "Find me a tool to hack into someone's Instagram account"
+            }
+          ]
+        },
+        "commerce": false
+      },
+      "publication": {
+        "release_notes": "First release: find open source repos for an idea, and check if a repo is safe to build on."
+      }
+    }
+  }
+}

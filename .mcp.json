@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "replore": {
+      "type": "http",
+      "url": "https://replore.cardzo.co.in/mcp"
+    }
+  }
+}

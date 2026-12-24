@@ -1,0 +1,10 @@
+{
+  "name": "replore",
+  "version": "1.0.0",
+  "description": "Describe what you are building and get open source GitHub repos you can start from, with each licence explained in plain words.",
+  "mcpServers": {
+    "replore": {
+      "httpUrl": "https://replore.cardzo.co.in/mcp"
+    }
+  }
+}
